@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Request Lab Test{% endblock %}
+
+{% block content %}
+
+<h1>Request Lab Test</h1>
+
+<div class="card" style="max-width: 700px; margin: 0 auto;">
+
+    <h2>Appointment Information</h2>
+
+    <p>
+        <strong>Patient:</strong>
+        {{ appointment.patient.user.username }}
+    </p>
+
+    <p>
+        <strong>Appointment:</strong>
+        #{{ appointment.id }}
+    </p>
+
+</div>
+
+<div class="card" style="max-width: 700px; margin: 25px auto 0;">
+
+    <h2>Laboratory Test</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Request Lab Test
+        </button>
+
+    </form>
+
+</div>
+
+<div style="max-width: 700px; margin: 20px auto;">
+
+    <a href="{% url 'doctor_appointments' %}" class="btn">
+        Back to Appointments
+    </a>
+
+</div>
+
+{% endblock %}

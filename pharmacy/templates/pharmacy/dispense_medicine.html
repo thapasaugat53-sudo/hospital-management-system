@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Dispense Medicine{% endblock %}
+
+{% block content %}
+
+<h1>Dispense Medicine</h1>
+
+<div class="card" style="max-width: 700px; margin: 0 auto;">
+
+    <h2>{{ medicine.name }}</h2>
+
+    <p>
+        <strong>Available Stock:</strong>
+        {{ medicine.quantity }}
+    </p>
+
+    <p>
+        <strong>Price per Unit:</strong>
+        Rs. {{ medicine.price }}
+    </p>
+
+</div>
+
+<div class="card" style="max-width: 700px; margin: 25px auto 0;">
+
+    <h2>Dispense Details</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Dispense Medicine
+        </button>
+
+    </form>
+
+</div>
+
+<div style="max-width: 700px; margin: 20px auto;">
+
+    <a href="{% url 'medicine_list' %}" class="btn">
+        Back to Medicine List
+    </a>
+
+</div>
+
+{% endblock %}

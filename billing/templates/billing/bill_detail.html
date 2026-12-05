@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Hospital Invoice #{{ bill.id }}{% endblock %}
+
+{% block content %}
+
+<div class="card" style="max-width: 900px; margin: 0 auto;">
+
+    <h1>Hospital Invoice</h1>
+
+    <hr>
+
+    <p>
+        <strong>Bill ID:</strong>
+        #{{ bill.id }}
+    </p>
+
+    <p>
+        <strong>Patient:</strong>
+        {{ bill.patient.user.username }}
+    </p>
+
+    <p>
+        <strong>Doctor:</strong>
+        Dr. {{ bill.doctor.user.username }}
+    </p>
+
+    <p>
+        <strong>Appointment:</strong>
+        #{{ bill.appointment.id }}
+    </p>
+
+    <hr>
+
+    <h2>Charges</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Charge</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>Consultation Fee</td>
+                <td>Rs. {{ bill.consultation_fee }}</td>
+            </tr>
+
+            <tr>
+                <td>Laboratory Charges</td>
+                <td>Rs. {{ bill.lab_charges }}</td>
+            </tr>
+
+            <tr>
+                <td>Medicine Charges</td>
+                <td>Rs. {{ bill.medicine_charges }}</td>
+            </tr>
+
+            <tr>
+                <th>Total</th>
+                <th>Rs. {{ bill.total_amount }}</th>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div style="margin-top: 20px;">
+
+        <p>
+            <strong>Payment Status:</strong>
+            {{ bill.payment_status }}
+        </p>
+
+        <p>
+            <strong>Created:</strong>
+            {{ bill.created_at|date:"M d, Y H:i" }}
+        </p>
+
+    </div>
+
+</div>
+
+<div style="max-width: 900px; margin: 20px auto;">
+
+    <a href="{% url 'patient_bills' %}" class="btn">
+        Back to My Bills
+    </a>
+
+</div>
+
+{% endblock %}

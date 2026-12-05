@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Laboratory Tests{% endblock %}
+
+{% block content %}
+
+<h1>Laboratory Tests</h1>
+
+{% if tests %}
+
+<div class="card">
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Test</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for test in tests %}
+
+            <tr>
+
+                <td>
+                    {{ test.patient.user.username }}
+                </td>
+
+                <td>
+                    Dr. {{ test.doctor.user.username }}
+                </td>
+
+                <td>
+                    {{ test.test_name }}
+                </td>
+
+                <td>
+                    {{ test.status }}
+                </td>
+
+                <td>
+                    {{ test.created_at|date:"M d, Y H:i" }}
+                </td>
+
+                <td>
+
+                    {% if test.status == "REQUESTED" %}
+
+                    <a href="{% url 'enter_lab_result' test.id %}"
+                       class="btn">
+                        Enter Result
+                    </a>
+
+                    {% elif test.status == "COMPLETED" %}
+
+                    <strong>Completed</strong>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="card">
+
+    <p>No laboratory tests found.</p>
+
+</div>
+
+{% endif %}
+
+<div style="margin-top: 20px;">
+
+    <a href="{% url 'receptionist_dashboard' %}" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

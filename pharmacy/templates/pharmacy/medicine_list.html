@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Pharmacy{% endblock %}
+
+{% block content %}
+
+<h1>Medicine List</h1>
+
+<a href="{% url 'add_medicine' %}" class="btn">
+    Add Medicine
+</a>
+
+<!-- LOW STOCK ALERT -->
+
+{% if low_stock_medicines %}
+
+<div class="card" style="margin-top: 25px;">
+
+    <h2>⚠️ Low Stock</h2>
+
+    {% for medicine in low_stock_medicines %}
+
+    <p>
+        <strong>{{ medicine.name }}</strong>
+        — {{ medicine.quantity }} remaining
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+
+<!-- EXPIRED MEDICINES -->
+
+{% if expired_medicines %}
+
+<div class="card" style="margin-top: 20px;">
+
+    <h2>❌ Expired Medicines</h2>
+
+    {% for medicine in expired_medicines %}
+
+    <p>
+        <strong>{{ medicine.name }}</strong>
+        — Expired on {{ medicine.expiry_date }}
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+
+<!-- EXPIRING SOON -->
+
+{% if expiring_soon_medicines %}
+
+<div class="card" style="margin-top: 20px;">
+
+    <h2>⚠️ Expiring Soon</h2>
+
+    {% for medicine in expiring_soon_medicines %}
+
+    <p>
+        <strong>{{ medicine.name }}</strong>
+        — Expires on {{ medicine.expiry_date }}
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+
+<!-- MEDICINE TABLE -->
+
+{% if medicines %}
+
+<div class="card" style="margin-top: 25px;">
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Medicine</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Expiry Date</th>
+                <th>Stock Status</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for medicine in medicines %}
+
+            <tr>
+
+                <td>
+                    {{ medicine.name }}
+                </td>
+
+                <td>
+                    {{ medicine.quantity }}
+                </td>
+
+                <td>
+                    Rs. {{ medicine.price }}
+                </td>
+
+                <td>
+                    {{ medicine.expiry_date }}
+                </td>
+
+                <td>
+
+                    {% if medicine.quantity <= medicine.low_stock_threshold %}
+
+                        <strong>Low Stock</strong>
+
+                    {% else %}
+
+                        Available
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a href="{% url 'edit_medicine' medicine.id %}"
+                       class="btn">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'increase_stock' medicine.id %}"
+                       class="btn"
+                       style="margin-left: 5px;">
+                        + Stock
+                    </a>
+
+                    <a href="{% url 'decrease_stock' medicine.id %}"
+                       class="btn"
+                       style="margin-left: 5px;">
+                        - Stock
+                    </a>
+
+                    <a href="{% url 'dispense_medicine' medicine.id %}"
+                       class="btn"
+                       style="margin-left: 5px;">
+                        Dispense
+                    </a>
+
+                    <form method="post"
+                          action="{% url 'delete_medicine' medicine.id %}"
+                          style="display: inline;">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn"
+                                style="margin-left: 5px;">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="card" style="margin-top: 25px;">
+
+    <p>No medicines found.</p>
+
+</div>
+
+{% endif %}
+
+<div style="margin-top: 20px;">
+
+    <a href="{% url 'receptionist_dashboard' %}" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

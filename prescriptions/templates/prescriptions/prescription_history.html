@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Prescription History{% endblock %}
+
+{% block content %}
+
+<h1>Prescription History</h1>
+
+{% if prescriptions %}
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Doctor</th>
+            <th>Medicine</th>
+            <th>Dosage</th>
+            <th>Instructions</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for prescription in prescriptions %}
+
+        <tr>
+
+            <td>
+                Dr. {{ prescription.doctor.user.username }}
+            </td>
+
+            <td>
+                {{ prescription.medicine }}
+            </td>
+
+            <td>
+                {{ prescription.dosage }}
+            </td>
+
+            <td>
+                {{ prescription.instructions }}
+            </td>
+
+            <td>
+                {{ prescription.created_at|date:"M d, Y H:i" }}
+            </td>
+
+            <td>
+                <a href="{% url 'print_prescription' prescription.id %}"
+                   class="btn">
+                    Print Prescription
+                </a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="card">
+
+    <p>No prescriptions found.</p>
+
+</div>
+
+{% endif %}
+
+<div style="margin-top: 20px;">
+
+    <a href="{% url 'patient_dashboard' %}" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

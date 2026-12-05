@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Enter Laboratory Result{% endblock %}
+
+{% block content %}
+
+<h1>Enter Laboratory Result</h1>
+
+<div class="card" style="max-width: 700px; margin: 0 auto;">
+
+    <h2>Test Information</h2>
+
+    <p>
+        <strong>Patient:</strong>
+        {{ lab_test.patient.user.username }}
+    </p>
+
+    <p>
+        <strong>Doctor:</strong>
+        Dr. {{ lab_test.doctor.user.username }}
+    </p>
+
+    <p>
+        <strong>Test:</strong>
+        {{ lab_test.test_name }}
+    </p>
+
+</div>
+
+<div class="card" style="max-width: 700px; margin: 25px auto 0;">
+
+    <h2>Laboratory Result</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Complete Test
+        </button>
+
+    </form>
+
+</div>
+
+<div style="max-width: 700px; margin: 20px auto;">
+
+    <a href="{% url 'lab_tests' %}" class="btn">
+        Back to Laboratory Tests
+    </a>
+
+</div>
+
+{% endblock %}

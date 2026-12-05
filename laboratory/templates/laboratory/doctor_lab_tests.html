@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Laboratory Results{% endblock %}
+
+{% block content %}
+
+<h1>Laboratory Results</h1>
+
+{% if tests %}
+
+<div class="card">
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Patient</th>
+                <th>Test</th>
+                <th>Result</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for test in tests %}
+
+            <tr>
+
+                <td>
+                    {{ test.patient.user.username }}
+                </td>
+
+                <td>
+                    {{ test.test_name }}
+                </td>
+
+                <td>
+
+                    {% if test.status == "COMPLETED" %}
+
+                        {{ test.result }}
+
+                    {% else %}
+
+                        Result Pending
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+                    {{ test.status }}
+                </td>
+
+                <td>
+                    {{ test.created_at|date:"M d, Y H:i" }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="card">
+
+    <p>No laboratory tests found.</p>
+
+</div>
+
+{% endif %}
+
+<div style="margin-top: 20px;">
+
+    <a href="{% url 'doctor_dashboard' %}" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}
