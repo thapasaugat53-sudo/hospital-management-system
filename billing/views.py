@@ -45,18 +45,27 @@ def create_bill(request, appointment_id):
 
 @login_required
 def bill_detail(request, bill_id):
+    bill = get_object_or_404(Bill, id=bill_id)
 
-    bill = get_object_or_404(
-        Bill,
-        id=bill_id
-    )
+    profile = getattr(request.user, "profile", None)
+
+    if not profile:
+        return redirect("login")
+
+    if profile.role in ["ADMIN", "RECEPTIONIST"]:
+        pass
+
+    elif profile.role == "PATIENT":
+        if bill.patient != request.user.patient:
+            return redirect("patient_bills")
+
+    else:
+        return redirect("dashboard")
 
     return render(
         request,
         "billing/bill_detail.html",
-        {
-            "bill": bill,
-        }
+        {"bill": bill}
     )
 
 @patient_required

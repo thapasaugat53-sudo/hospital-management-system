@@ -18,14 +18,30 @@ from .decorators import (
 )
 
 def register(request):
+
     if request.method == "POST":
+
         form = RegistrationForm(request.POST)
 
         if form.is_valid():
-            form.save()
+
+            user = form.save()
+
+            if form.cleaned_data["role"] == "PATIENT":
+
+                Patient.objects.create(
+                    user=user,
+                    date_of_birth=form.cleaned_data["date_of_birth"],
+                    gender=form.cleaned_data["gender"],
+                    phone=form.cleaned_data["phone"],
+                    address=form.cleaned_data["address"],
+                    emergency_contact=form.cleaned_data["emergency_contact"],
+                )
+
             return redirect("login")
 
     else:
+
         form = RegistrationForm()
 
     return render(
@@ -33,7 +49,6 @@ def register(request):
         "accounts/register.html",
         {"form": form}
     )
-
 
 def user_login(request):
     if request.method == "POST":
